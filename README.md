@@ -1,2 +1,2 @@
 # practical project
-### created with no comercial intent
+### created with no commercial intent
