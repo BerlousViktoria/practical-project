@@ -8,6 +8,22 @@
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 
+.navbar-user {
+  font-size: 14px;
+  color: #e2e8f0;
+  background-color: #334155;
+  padding: 6px 14px;
+  border-radius: 6px;
+}
+
+.navbar-user small {
+  color: #94a3b8;
+}
+
+.user-guest {
+  color: #94a3b8;
+}
+
 .navbar-logo {
   display: flex;
   align-items: center;
