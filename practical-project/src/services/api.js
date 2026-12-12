@@ -80,14 +80,14 @@ export const getLogs = async () => {
 
 
 export const loginUser = async (login, password) => {
-    const{data, error} = supabase
+    const{data, error} = await supabase
     .from('users')
     .select('*')
     .eq('login', login)
     .eq('password', password)
     .single();
 
-    if(error || data ){
+    if(error || !data ){
         throw new Error("Невірний пароль або логін");
     }
 
