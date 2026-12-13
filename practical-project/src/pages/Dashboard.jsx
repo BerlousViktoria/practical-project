@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router-dom';
+import { exportEmployeesToCsv } from '../utils/exportCsv';
 import { useState, useEffect } from 'react';
 import { deleteEmployee, updateEmployee, getEmployees, logAction } from '../services/api';
 import './Dashboard.css';
@@ -85,6 +86,23 @@ const Dashboard = ({ currentUser }) => {
       });
     } catch (err) {
       setError(`Помилка видалення: ${err.message}`);
+    }
+  };
+
+  const handleExport = async() => {
+    if (filteredEmployees.length == 0) {
+      return;
+    }
+
+    exportEmployeesToCsv(filteredEmployees);
+
+    try{
+      await logAction({
+        user_name: currentUser.full_name,
+        action: `Експортував(ла) список працівників у CSV`
+      });
+    } catch(err){
+      setError(err.message);
     }
   };
 
@@ -212,6 +230,8 @@ const Dashboard = ({ currentUser }) => {
               </div>
             )}
           </section>
+            <button type='button' className='btn-primary btn-export'
+            onClick={handleExport}>Експортувати в CSV (Excel)</button>
         </>
       ) : (
         <section className="profile-card">
