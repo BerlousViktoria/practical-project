@@ -16,6 +16,7 @@ const AddEmployeePage = ({ currentUser }) => {
   const [formData, setFormData] = useState(initialFormState);
   const [error, setError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  
 
   const navigate = useNavigate();
 
@@ -81,6 +82,7 @@ const AddEmployeePage = ({ currentUser }) => {
     <main className="content-wrap">
       <h1 className="info-title">Створення нового працівника</h1>
 
+      {currentUser ? (<>
       <div className="add-layout">
         <div className="add-left-column">
           <section className="info-section">
@@ -254,6 +256,26 @@ const AddEmployeePage = ({ currentUser }) => {
           </article>
         </section>
       </div>
+      
+      </>) : (
+            <section className='profile-card'>
+              <div className="profile-header">
+                <span className="status-badge status-guest">Не авторизовано</span>
+                <p className="user-role">Увійдіть у систему</p>
+              </div>
+
+              <div className="profile-actions">
+                <button
+                  type="button"
+                  className="btn-primary"
+                  onClick={() => navigate('/', { state: { openLoginModal: true } })}
+                >
+                  Перейти у профіль та увійти в обліковий запис
+                </button>
+              </div>
+            </section>        
+      )}
+      
     </main>
   );
 };
